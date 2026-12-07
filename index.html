@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliseyStore — Магазин приложений и игр</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand img {
+            height: 45px;
+            width: 45px;
+            object-fit: contain;
+            border-radius: 10px;
+            background-color: #eef2ff;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .badge-safe {
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 1000px;
+            width: 90%;
+            margin: 30px auto;
+            flex: 1;
+        }
+
+        .notice-banner {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .app-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+
+        .app-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .app-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .age-rating {
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .app-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .app-desc {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #4b5563;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        footer {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border);
+            padding: 25px 30px;
+            margin-top: 40px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .legal-links {
+            margin-bottom: 10px;
+        }
+
+        .legal-links a {
+            color: var(--primary);
+            text-decoration: none;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .legal-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Модальное окно для юридических документов */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <img src="logo.png" alt="EliseyStore Логотип" onerror="this.style.display='none'">
+        <h1>EliseyStore</h1>
+    </div>
+    <div class="badge-safe">✓ Проверено: Без вирусов и рекламы</div>
+</header>
+
+<main>
+    <div class="notice-banner">
+        <strong>Важная информация:</strong> Все приложения в каталоге EliseyStore являются авторскими бесплатными разработками, не содержат вредоносного кода, скрытых платежей и не собирают персональные данные пользователей. Скачивая или запуская файлы, вы принимаете условия Пользовательского соглашения.
+    </div>
+
+    <div class="grid">
+        <!-- Приложение 1: Карточки -->
+        <div class="app-card">
+            <div>
+                <div class="app-header">
+                    <h2 class="app-title">Карточки</h2>
+                    <span class="age-rating">0+</span>
+                </div>
+                <div class="app-meta">Формат: Веб-приложение (HTML) • Бесплатно</div>
+                <p class="app-desc">
+                    Увлекательная логическая игра с карточками. Запускается прямо в браузере без установки на устройство. Подходит для тренировки памяти и внимания.
+                </p>
+            </div>
+            <a href="game1.html" class="btn">Играть (Открыть HTML)</a>
+        </div>
+
+        <!-- Приложение 2: Кликунька -->
+        <div class="app-card">
+            <div>
+                <div class="app-header">
+                    <h2 class="app-title">Кликунька</h2>
+                    <span class="age-rating">0+</span>
+                </div>
+                <div class="app-meta">Платформа: Android (APK) • Бесплатно</div>
+                <p class="app-desc">
+                    Простой и весёлый кликер для смартфонов на базе Android. Набирайте очки нажатиями на экран и ставьте личные рекорды в свободное время.
+                </p>
+            </div>
+            <a href="game2.apk" download="game2.apk" class="btn" onclick="return confirmDownload('Кликунька (game2.apk)')">Скачать APK</a>
+        </div>
+
+        <!-- Приложение 3: ELAOS -->
+        <div class="app-card">
+            <div>
+                <div class="app-header">
+                    <h2 class="app-title">ELAOS</h2>
+                    <span class="age-rating">0+</span>
+                </div>
+                <div class="app-meta">Платформа: Android (APK) • Бесплатно</div>
+                <p class="app-desc">
+                    Фирменный интерактивный проект ELAOS для устройств Android. Оригинальная механика и авторский интерфейс без встроенных покупок.
+                </p>
+            </div>
+            <a href="game3.apk" download="game3.apk" class="btn" onclick="return confirmDownload('ELAOS (game3.apk)')">Скачать APK</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="legal-links">
+            <a onclick="openModal('terms')">Пользовательское соглашение (Оферта)</a>
+            <a onclick="openModal('privacy')">Политика конфиденциальности</a>
+            <a onclick="openModal('disclaimer')">Отказ от ответственности</a>
+        </div>
+        <p>© 2026 EliseyStore. Все права на представленные авторские программы защищены. Программное обеспечение распространяется бесплатно по принципу «КАК ЕСТЬ» (AS IS).</p>
+    </div>
+</footer>
+
+<!-- Модальное окно с правовой информацией -->
+<div id="legalModal" class="modal" onclick="closeModalOnBg(event)">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <div id="modalText"></div>
+    </div>
+</div>
+
+<script>
+    function confirmDownload(appName) {
+        return confirm(
+            "Вы собираетесь скачать установочный файл " + appName + ".\n\n" +
+            "Нажимая «ОК», вы подтверждаете, что:\n" +
+            "1. Ознакомлены с Пользовательским соглашением.\n" +
+            "2. Понимаете, что файлы APK устанавливаются из стороннего источника вручную на ваше усмотрение.\n" +
+            "3. Программа предоставляется бесплатно «как есть»."
+        );
+    }
+
+    const texts = {
+        terms: `
+            <h3>Пользовательское соглашение EliseyStore</h3>
+            <p>1. Настоящий сайт (EliseyStore) предоставляет доступ к бесплатным авторским программам и играм исключительно в ознакомительных и развлекательных целях.</p>
+            <p>2. Все программы распространяются на условиях «КАК ЕСТЬ» (AS IS). Автор не гарантирует бесперебойную работу программ на всех моделях устройств и версиях ОС.</p>
+            <p>3. Пользователь самостоятельно принимает решение о загрузке и установке файлов форматов HTML и APK на своё устройство.</p>
+            <p>4. Запрещается взлом, модификация и коммерческое распространение представленных файлов без согласия автора.</p>
+        `,
+        privacy: `
+            <h3>Политика конфиденциальности</h3>
+            <p>1. Сайт EliseyStore и представленные на нём игры («Карточки», «Кликунька», «ELAOS») <strong>не собирают, не хранят и не передают</strong> третьим лицам никакие персональные данные пользователей (ФИО, телефоны, геолокацию, платёжные данные).</p>
+            <p>2. На сайте отсутствуют системы аналитики, трекеры и рекламные сети.</p>
+            <p>3. Данный ресурс полностью соответствует требованиям о защите персональных данных, так как обработка таких данных не ведётся.</p>
+        `,
+        disclaimer: `
+            <h3>Отказ от ответственности (Disclaimer)</h3>
+            <p>1. Разработчик прилагает все усилия для обеспечения безопасности файлов, однако пользователь несёт полную ответственность за установку программного обеспечения из источников вне официальных магазинов приложений.</p>
+            <p>2. Автор не несёт ответственности за любые косвенные или прямые убытки, сбои в работе устройства или потерю данных, возникшие в результате использования или невозможности использования данных программ.</p>
+            <p>3. Вся продукция имеет возрастную маркировку 0+ и не содержит запрещённой законом информации (Федеральный закон № 436-ФЗ).</p>
+        `
+    };
+
+    function openModal(type) {
+        document.getElementById('modalText').innerHTML = texts[type];
+        document.getElementById('legalModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('legalModal').style.display = 'none';
+    }
+
+    function closeModalOnBg(event) {
+        if (event.target.id === 'legalModal') {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
